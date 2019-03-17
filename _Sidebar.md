@@ -3,8 +3,8 @@
 **Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
 
 - [Home](#home)
-  - [[Getting Started]](#getting-started)
-  - [[Peripherals]](#peripherals)
+  - [Getting Started](#getting-started)
+  - [Peripherals](#peripherals)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -12,9 +12,9 @@
 
 ## Getting Started
 
-- [Installation](https://github.com/bertvoldenuit/NuttX-Wiki/wiki/Getting-Started/Installation)
-- [Setup](https://github.com/bertvoldenuit/NuttX-Wiki/wiki/Getting-Started/Setup)
+- [Installation](https://github.com/bertvoldenuit/NuttX-Wiki/wiki/getting-started_installation)
+- [Setup](https://github.com/bertvoldenuit/NuttX-Wiki/wiki/getting-started_setup)
 
 ## Peripherals
-- [Drivers]
-- [Adding support]
+- [Drivers](https://github.com/bertvoldenuit/NuttX-Wiki/wiki/peripherals_drivers)
+- [Adding support](https://github.com/bertvoldenuit/NuttX-Wiki/wiki/peripherals_adding-support)
