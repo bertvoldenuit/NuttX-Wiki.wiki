@@ -1,0 +1,105 @@
+# Standardize the board initialization
+
+According to Greg:
+
+  > I am trying to standardize to using only stm32_bringup.c with either
+  > board_late_initialize() calling stm32_bringup().  But initialization
+  > logic in board_app_initialize() only supports one way to initialized. 
+  > Putting all initialization logic to stm32_bringup() is more flexible and
+  > supports alternative board initialize strategies.  Whenever I work with
+  > a board that does initialization within board_app_initialize(), I change
+  > it.  I move the initialization to xyz_bringup.c and call xyz_bringup().
+  > Someday all boards will be converted to use xyz_bringup()!  
+
+So let's standardize the board initialization:
+
+  | Find          | Replace by                                   |
+  | ------------- |----------------------------------------------|
+  | board_name    | board's name (eg. nucleo-f4x1re)             |
+  | xyz           | your MCU familly or Architecture (eg. stm32) |
+
+First let's check if xyz_bringup.c exists, from your home directory type:
+
+```
+cd nuttxspace/nuttx/configs/board_name/src
+ls xyz_bringup.c
+```
+
+If it does not exist then copy it:
+
+```
+cd nuttxspace/nuttx/configs/board_name/src
+cp ../../stm32f103-minimum/src/stm32_bringup.c xyz_bringup.c
+```
+
+then edit xyz_bringup.c, and make the same change in both files:
+
+`#include "stm32f103_minimum.h"`
+
+by
+
+`#include "board_name.h"`
+
+
+Edit xyz_boot.c and change the following:
+
+```
+void board_initialize(void)
+{
+  /* Perform NSH initialization here instead of from the NSH.  This
+   * alternative NSH initialization is necessary when NSH is ran in user-space
+   * but the initialization function must run in kernel space.
+   */
+
+#if defined(CONFIG_NSH_LIBRARY) && !defined(CONFIG_LIB_BOARDCTL)
+  board_app_initialize(0);
+#endif
+}
+```
+
+If the above does not exist just add the following at the end:
+
+```
+#ifdef CONFIG_BOARD_INITIALIZE
+void board_initialize(void)
+{
+  /* Perform NSH initialization here instead of from the NSH.  This
+   * alternative NSH initialization is necessary when NSH is ran in user-space
+   * but the initialization function must run in kernel space.
+   */
+
+#if defined(CONFIG_NSH_LIBRARY) && !defined(CONFIG_LIB_BOARDCTL)
+  board_app_initialize(0);
+#endif
+  
+#ifndef CONFIG_LIB_BOARDCTL
+  /* Perform board initialization here instead of from the board_app_initialize(). */
+
+  (void)xyz_bringup();
+#endif
+}
+```
+
+Edit board_name.h and add the following below Public Functions:
+
+```
+/****************************************************************************
+ * Name: xyz_bringup
+ *
+ * Description:
+ *   Perform architecture specific initialization
+ *
+ *   CONFIG_LIB_BOARDCTL=y:
+ *     If CONFIG_NSH_ARCHINITIALIZE=y:
+ *       Called from the NSH library (or other application)
+ *     Otherwise, assumed to be called from some other application.
+ *
+ *   Otherwise CONFIG_BOARD_INITIALIZE=y:
+ *     Called from board_initialize().
+ *
+ *   Otherise, bad news:  Never called
+ *
+ ****************************************************************************/
+
+int xyz_bringup(void);
+```

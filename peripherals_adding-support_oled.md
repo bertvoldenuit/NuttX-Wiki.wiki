@@ -1,8 +1,90 @@
 # Adding OLED support
 
+## Tutorial
+
 As a basis, I used the following tutorial which is based on stm32f103-minimum board:
  
 https://www.youtube.com/watch?v=TZ4i71ArtRo
 
-We will see how to port the OLED support to another board. I will use the nucleo-f411re board but the following can be done by replacing nucleo-f411re to your board's name.
 
+## Porting to an other board
+
+We will see how to port the OLED support to an other board. I will use the nucleo-f411re board but the following can be done by replacing nucleo-f4x1re to your board's name. 
+
+**Make sure your board initialization is [standardized](https://github.com/bertvoldenuit/NuttX-Wiki/wiki/peripherals_initialize)**
+
+  | Find          | Replace by                                   |
+  | ------------- |----------------------------------------------|
+  | board_name    | board's name (eg. nucleof4x1re)              |
+  | xyz           | your MCU familly or Architecture (eg. stm32) |
+
+First let's check if xyz_ssd1306.c exists, from your home directory type:
+
+```
+cd nuttxspace/nuttx/configs/board_name/src
+ls xyz_ssd1306.c
+```
+
+If it does not exist then copy it into configs/board_name/src :
+
+```
+cd nuttxspace/nuttx/configs/board_name/src
+cp ../../stm32f103-minimum/src/stm32_ssd1306.c xyz_ssd1306.c
+```
+
+then edit xyz_ssd1306.c, and change :
+
+`#include "stm32f103_minimum.h"`
+
+by
+
+`#include "board_name.h"`
+
+
+let's check i2c or spi pin configurations in board.h. 
+
+```
+cd nuttxspace/nuttx/configs/board_name/include
+```
+
+The nucleo-f411re has several output options:
+* Push-pull or Open-drain
+* Pullup or pulldown can be on/off
+
+In my case I use I2C and board.h sets I2C pins in open-drain so pullup resistors need to be added:
+```
+#define GPIO_I2C2_SCL_GPIO \
+   (GPIO_OUTPUT|GPIO_OPENDRAIN|GPIO_SPEED_50MHz|GPIO_OUTPUT_SET|GPIO_PORTB|GPIO_PIN10)
+#define GPIO_I2C2_SDA_GPIO \
+   (GPIO_OUTPUT|GPIO_OPENDRAIN|GPIO_SPEED_50MHz|GPIO_OUTPUT_SET|GPIO_PORTB|GPIO_PIN11)
+```
+
+Now we need to configure the os.
+
+From your home directory you can type:
+
+```
+cd nuttxspace/nuttx/
+make menuconfig
+```
+
+  |       Tree root           | Sublevel 1                  | Sublevel 2                   |  Sublevel 3            |Enable |
+  | ------------------------- |-----------------------------|----------------------------- | ---------------------- |:-----:|
+  | System Type               | STM32 Peripheral Support    | I2C1                         |                        | yes   |
+  | Board Selection           | Enable boardctl() interface |                              |                        | yes   |  
+  | Device Drivers            | I2C Driver Support          |                              |                        | yes   |
+  | Device Drivers            | Video Device Support        |                              |                        | yes   |
+  | Device Drivers            | Video Device Support        | Framebuffer character driver |                        | yes   |
+  | Device Drivers            | LCD Driver Support          | Graphic LCD Driver Support   |                        | yes   |
+  | Device Drivers            | LCD Driver Support          | LCD framebuffer front end    |                        | yes   |
+  | Device Drivers            | LCD Driver Support          | LCD driver selection         | UG-2864HSWEG01 OLED... | yes   |
+  | Device Drivers            | LCD Driver Support          | LCD driver selection         | SSD1306 Interface...   | I2C   |  
+  | Board Selection           | Enable boardctl() interface |                              |                        | yes   |
+  | Application Configuration |  NSH Library                | NSH Library                  |                        | yes   |
+  | Application Configuration |  Example                    | Framebuffer driver example   |                        | yes   |
+
+Build the sources:
+
+```
+make
+```
