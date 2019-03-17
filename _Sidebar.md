@@ -10,11 +10,11 @@
 
 # [Home](https://github.com/bertvoldenuit/NuttX-Wiki/wiki#home)
 
-## [Getting Started]
+## Getting Started
 
-- [Installation](https://github.com/bertvoldenuit/NuttX-Wiki/wiki/Getting-Started/Installation.md)
-- [Setup](https://github.com/bertvoldenuit/NuttX-Wiki/wiki/Getting-Started/Setup.md)
+- [Installation](https://github.com/bertvoldenuit/NuttX-Wiki/wiki/Getting-Started/Installation)
+- [Setup](https://github.com/bertvoldenuit/NuttX-Wiki/wiki/Getting-Started/Setup)
 
-## [Peripherals]
+## Peripherals
 - [Drivers]
 - [Adding support]
