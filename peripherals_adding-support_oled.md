@@ -9,14 +9,14 @@ https://www.youtube.com/watch?v=TZ4i71ArtRo
 
 ## Porting to an other board
 
-We will see how to port the OLED support to an other board. I will use the nucleo-f411re board but the following can be done by replacing nucleo-f4x1re to your board's name. 
-
-**Make sure your board initialization is [standardized](https://github.com/bertvoldenuit/NuttX-Wiki/wiki/peripherals_initialize)**
+We will see how to port the OLED support to an other board. I will use the nucleo-f411re board but the following can be done by replacing : 
 
   | Find          | Replace by                                   |
   | ------------- |----------------------------------------------|
   | board_name    | board's name (eg. nucleof4x1re)              |
   | xyz           | your MCU familly or Architecture (eg. stm32) |
+
+**Make sure your board initialization is [standardized](https://github.com/bertvoldenuit/NuttX-Wiki/wiki/peripherals_initialize)**
 
 First let's check if xyz_ssd1306.c exists, from your home directory type:
 
