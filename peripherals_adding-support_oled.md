@@ -88,3 +88,4 @@ Build the sources:
 ```
 make
 ```
+![image](https://user-images.githubusercontent.com/5957713/54497293-3f71f400-48f9-11e9-93f6-ed82098c881c.png)
