@@ -13,10 +13,10 @@ According to Greg:
 
 So let's standardize the board initialization:
 
-| Replace      | by                                                                 |
-|--------------|--------------------------------------------------------------------|
-| <board_name> | board's name (e.g. <board_name>/src --> nucleo-f4x1re/src          |
-| <arch_name>  | MCU familly or arch (e.g. <arch_name>_bringup.c -> stm32_bringup.c |
+| Replace          | by                                                                            |
+|------------------|-------------------------------------------------------------------------------|
+| **<board_name>** | your board's name   (e.g. **<board_name>**/src --> **nucleo-f4x1re**/src)     |
+| **<arch_name>**  | MCU familly or arch   (e.g. **<arch_name>**_bringup.c -> **stm32**_bringup.c) |
 
 First let's check if <arch_name>_bringup.c exists, from your home directory type:
 
