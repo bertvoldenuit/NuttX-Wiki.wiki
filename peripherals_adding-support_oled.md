@@ -11,40 +11,40 @@ https://www.youtube.com/watch?v=TZ4i71ArtRo
 
 We will see how to port the OLED support to an other board. I will use the nucleo-f411re board but the following can be done by replacing : 
 
-  | Find          | Replace by                                   |
-  | ------------- |----------------------------------------------|
-  | board_name    | board's name (eg. nucleof4x1re)              |
-  | xyz           | your MCU familly or Architecture (eg. stm32) |
+  | Find          | Replace by                                    |
+  | ------------- |-----------------------------------------------|
+  | <board_name>  | board's name (e.g. nucleo-f4x1re)             |
+  | <arch_name>   | your MCU familly or Architecture (e.g. stm32) |
 
 **Make sure your board initialization is [standardized](https://github.com/bertvoldenuit/NuttX-Wiki/wiki/peripherals_initialize)**
 
-First let's check if xyz_ssd1306.c exists, from your home directory type:
+First let's check if <arch_name>_ssd1306.c exists, from your home directory type:
 
 ```
-cd nuttxspace/nuttx/configs/board_name/src
-ls xyz_ssd1306.c
+cd nuttxspace/nuttx/configs/<board_name>/src
+ls <arch_name>_ssd1306.c
 ```
 
-If it does not exist then copy it into configs/board_name/src :
+If it does not exist then copy it into configs/<board_name>/src :
 
 ```
-cd nuttxspace/nuttx/configs/board_name/src
-cp ../../stm32f103-minimum/src/stm32_ssd1306.c xyz_ssd1306.c
+cd nuttxspace/nuttx/configs/<board_name>/src
+cp ../../stm32f103-minimum/src/stm32_ssd1306.c <arch_name>_ssd1306.c
 ```
 
-then edit xyz_ssd1306.c, and change :
+then edit <arch_name>_ssd1306.c, and change :
 
 `#include "stm32f103_minimum.h"`
 
 by
 
-`#include "board_name.h"`
+`#include "<board_name>.h"`
 
 
 let's check i2c or spi pin configurations in board.h. 
 
 ```
-cd nuttxspace/nuttx/configs/board_name/include
+cd nuttxspace/nuttx/configs/<board_name>/include
 ```
 
 The nucleo-f411re has several output options:
