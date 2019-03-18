@@ -13,10 +13,10 @@ According to Greg:
 
 So let's standardize the board initialization:
 
-| Find         | Replace by                               | Example                                    |
-|--------------|------------------------------------------|--------------------------------------------|
-| <board_name> | board's name (e.g. nucleo-f4x1re)        | <board_name>/src --> nucleo-f4x1re/src     |
-| <arch_name>  | MCU familly or Architecture (e.g. stm32) | <arch_name>_bringup.c -->  stm32_bringup.c |
+| Find         | Replace by                        | Example                                   |
+|--------------|-----------------------------------|-------------------------------------------|
+| <board_name> | board's name (e.g. nucleo-f4x1re) | <board_name>/src --> nucleo-f4x1re/src    |
+| <arch_name>  | MCU familly or arch (e.g. stm32)  | <arch_name>_ssd1306.c --> stm32_ssd1306.c |
 
 First let's check if <arch_name>_bringup.c exists, from your home directory type:
 
