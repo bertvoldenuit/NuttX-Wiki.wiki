@@ -11,10 +11,10 @@ https://www.youtube.com/watch?v=TZ4i71ArtRo
 
 We will see how to port the OLED support to an other board. I will use the nucleo-f411re board but the following can be done by replacing : 
 
-  | Find          | Replace by                               | Example                                                  |   
-  | ------------- |------------------------------------------|----------------------------------------------------------|
-  | <board_name>  | board's name (e.g. nucleo-f4x1re)        | configs/<board_name>/src --> configs/nucleo-f4x1re/src   |
-  | <arch_name>   | MCU familly or Architecture (e.g. stm32) | <arch_name>_ssd1306.c    -->  stm32_ssd1306.c            |
+| Find         | Replace by                               | Example                                    |
+|--------------|------------------------------------------|--------------------------------------------|
+| <board_name> | board's name (e.g. nucleo-f4x1re)        | <board_name>/src --> nucleo-f4x1re/src     |
+| <arch_name>  | MCU familly or Architecture (e.g. stm32) | <arch_name>_bringup.c -->  stm32_bringup.c |
 
 
 **Make sure your board initialization is [standardized](https://github.com/bertvoldenuit/NuttX-Wiki/wiki/peripherals_initialize)**
