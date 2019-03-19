@@ -77,7 +77,7 @@ make menuconfig
   | Device Drivers            | Video Device Support        |                              |                        | yes   |
   | Device Drivers            | Video Device Support        | Framebuffer character driver |                        | yes   |
   | Device Drivers            | LCD Driver Support          | Graphic LCD Driver Support   |                        | yes   |
-  | Device Drivers            | LCD Driver Support          | Graphic LCD Driver Support   |LCD framebufr front end | yes   |
+  | Device Drivers            | LCD Driver Support          | Graphic LCD Driver Support   |LCD framebuffer front end | yes   |
   | Device Drivers            | LCD Driver Support          | LCD driver selection         | UG-2864HSWEG01 OLED... | yes   |
   | Device Drivers            | LCD Driver Support          | LCD driver selection         | SSD1306 Interface...   | I2C   |  
   | Board Selection           | Enable boardctl() interface |                              |                        | yes   |
