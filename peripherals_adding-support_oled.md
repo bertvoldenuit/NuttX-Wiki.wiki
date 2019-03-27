@@ -52,7 +52,7 @@ The nucleo-f411re has several output options:
 * Push-pull or Open-drain
 * Pullup or pulldown can be on/off
 
-In my case I use I2C and board.h sets I2C pins in open-drain so pullup resistors need to be added:
+In my case I use I2C. board.h sets I2C pins in open-drain so pullup resistors need to be added:
 ```
 #define GPIO_I2C2_SCL_GPIO \
    (GPIO_OUTPUT|GPIO_OPENDRAIN|GPIO_SPEED_50MHz|GPIO_OUTPUT_SET|GPIO_PORTB|GPIO_PIN10)
@@ -69,20 +69,19 @@ cd nuttxspace/nuttx/
 make menuconfig
 ```
 
-  |       Tree root           | Sublevel 1                  | Sublevel 2                   |  Sublevel 3            |Enable |
-  | ------------------------- |-----------------------------|----------------------------- | ---------------------- |:-----:|
-  | System Type               | STM32 Peripheral Support    | I2C1                         |                        | yes   |
-  | Board Selection           | Enable boardctl() interface |                              |                        | yes   |  
-  | Device Drivers            | I2C Driver Support          |                              |                        | yes   |
-  | Device Drivers            | Video Device Support        |                              |                        | yes   |
-  | Device Drivers            | Video Device Support        | Framebuffer character driver |                        | yes   |
-  | Device Drivers            | LCD Driver Support          | Graphic LCD Driver Support   |                        | yes   |
-  | Device Drivers            | LCD Driver Support          | Graphic LCD Driver Support   |LCD framebuffer front end | yes   |
-  | Device Drivers            | LCD Driver Support          | LCD driver selection         | UG-2864HSWEG01 OLED... | yes   |
-  | Device Drivers            | LCD Driver Support          | LCD driver selection         | SSD1306 Interface...   | I2C   |  
-  | Board Selection           | Enable boardctl() interface |                              |                        | yes   |
-  | Application Configuration |  NSH Library                | NSH Library                  |                        | yes   |
-  | Application Configuration |  Example                    | Framebuffer driver example   |                        | yes   |
+  |       Tree root           | Sublevel 1                  | Sublevel 2                   |  Sublevel 3             |   Sublevel 3            |Enable |
+  | ------------------------- |-----------------------------|----------------------------- | ----------------------- |  ---------------------- |:-----:|
+  | System Type               | STM32 Peripheral Support    | I2C1                         |                         |                         | yes   |
+  | Board Selection           | Enable boardctl() interface |                              |                         |                         | yes   |  
+  | Device Drivers            | I2C Driver Support          |                              |                         |                         | yes   |
+  | Device Drivers            | Video Device Support        |                              |                         |                         | yes   |
+  | Device Drivers            | Video Device Support        | Framebuffer character driver |                         |                         | yes   |
+  | Device Drivers            | LCD Driver Support          | Graphic LCD Driver Support   |                         |                         | yes   |
+  | Device Drivers            | LCD Driver Support          | Graphic LCD Driver Support   |LCD framebuffer front end| LCD framebuffer front end | yes   |
+  | Device Drivers            | LCD Driver Support          | Graphic LCD Driver Support   | LCD driver selection    |  UG-2864HSWEG01 OLED... | yes   |
+  | Device Drivers            | LCD Driver Support          | Graphic LCD Driver Support   | LCD driver selection    |  SSD1306 Interface...   | I2C   |  
+  | Application Configuration |  NSH Library                | NSH Library                  |                         |                         | yes   |
+  | Application Configuration |  Example                    | Framebuffer driver example   |                         |                         | yes   |
 
 Build the sources:
 

@@ -32,7 +32,7 @@ cd nuttxspace/nuttx/configs/<board_name>/src
 cp ../../stm32f103-minimum/src/stm32_bringup.c <arch_name>_bringup.c
 ```
 
-then edit <arch_name>_bringup.c, and make the same change in both files:
+then edit <arch_name>_bringup.c, and make the following change:
 
 `#include "stm32f103_minimum.h"`
 
@@ -57,7 +57,7 @@ void board_initialize(void)
 }
 ```
 
-If the above does not exist just add the following at the end:
+Change the above by the following. If the above does not exist just add the following at the end:
 
 ```
 #ifdef CONFIG_BOARD_INITIALIZE
