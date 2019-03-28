@@ -2,7 +2,8 @@
 
 ## Getting Started
 
-- [Installation](https://github.com/bertvoldenuit/NuttX-Wiki/wiki/getting-started_installation)
+- [Installing Linux on Windows](https://github.com/bertvoldenuit/NuttX-Wiki/wiki/getting-started_installing_linux)
+- [Installing Nuttx](https://github.com/bertvoldenuit/NuttX-Wiki/wiki/getting-started_installing_nuttx)
 - [Setup](https://github.com/bertvoldenuit/NuttX-Wiki/wiki/getting-started_setup)
 
 ## Peripherals
