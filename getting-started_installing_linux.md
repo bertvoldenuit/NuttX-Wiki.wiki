@@ -11,13 +11,13 @@ Let's get started!
 
 Linux Mint was choosen because it is very easy to install, and the desktop menus are more similar to Windows. Of course if you'd rather install  Ubuntu or an other Linux distribution, the installation is also easy.
 
-dowload Linux Mint distribution [here](https://linuxmint.com/download.php)
+Dowload Linux Mint distribution [here](https://linuxmint.com/download.php)
 
 ### 1.2 Oracle Virtual Box
 
 Virtual Box is a software were you can create Virtual Machines. You can dowload it [here](https://www.virtualbox.org/wiki/Downloads).
 
-Then install and lauch it.
+Then install and launch it.
 
 
 
