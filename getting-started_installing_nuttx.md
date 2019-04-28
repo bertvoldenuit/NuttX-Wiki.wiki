@@ -6,7 +6,7 @@ You can also refer to [NuttX Channel](https://www.youtube.com/watch?v=heSkSd-_70
 
 In this tutorial, the Nucleo-F411re is used.
 
-![image](https://user-images.githubusercontent.com/5957713/56863721-44c36380-69ba-11e9-8607-e9f034743f2d.png)
+![image](https://user-images.githubusercontent.com/5957713/56863985-87d30600-69bd-11e9-98d2-30ab0db4a137.png)
 
 ## Installing the environment tools and NuttX RTOS
 
