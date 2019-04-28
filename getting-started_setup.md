@@ -1,9 +1,9 @@
 # Setting up an environment to work with NuttX
-================================================
 
-## Text editor
 
-### Sublime Text
+## 1. Text editor
+
+### 1.1 Sublime Text
 
 When it comes to choose a text editor, everyone comes with theirs pros and cons. This is not the purpose of this topic. I chose to use Sublimetext because it is a powerful, lightweight, pretty and highly configurable editor. Moreover, it is working perfectly on windows and linux.
 
@@ -13,10 +13,12 @@ When it comes to choose a text editor, everyone comes with theirs pros and cons.
 - Click on `File->Open Folder` Select `nuttxspace`
 - Click on `View->Side Bar->Show Side Bar`, the nuttxspace tree will appear
 
+![image](https://user-images.githubusercontent.com/5957713/56865309-ed7abe80-69cc-11e9-96ca-126bfabd77b4.png)
+
 You're all set with Sublime Text! You can check out for the documentation [here](https://www.sublimetext.com/docs/3/).
 
 
-## Serial Terminal
+## 2. Serial Terminal
 
 A serial terminal allows to communicates with the MCU (Microcontroller Unit) via the serial port. You can easily send commands and receive text information from the MCU (convinient for primitive debugging).
 
@@ -53,7 +55,7 @@ Stlink-v2 is synchronized
 
 Press ctrl-c to exit
 
-### Minicom
+### 2.1 Minicom
 
 Minicom is a text based serial terminal. Here is how to set it up:
 
@@ -71,7 +73,15 @@ Press `ctrl-A H` to Hangup and reset
 Press reset button on the Nucleo board
 ```
 
-### PuTTY
+Now you should have:
+
+```
+NuttShell (NSH)                                                                 
+                                                                                
+nsh> 
+```
+
+### 2.2 PuTTY
 
 PuTTY is both a text based and a graphical serial terminal. Here is how to set it up:
 
@@ -84,9 +94,9 @@ putty
 ![image](https://user-images.githubusercontent.com/5957713/56864861-d1c0e980-69c7-11e9-91f5-cdc7d1f4062b.png)
 
 
-## Debugging
+## 3. Debugging
 
-###  Code:Blocks
+### 3.1 Code:Blocks
 
 Code:Blocks can also be used as a text editor but more insterstingly, it is a nice graphical interface to use the debugger.
 
