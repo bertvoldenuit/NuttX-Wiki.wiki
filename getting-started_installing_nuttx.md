@@ -6,6 +6,8 @@ You can also refer to [NuttX Channel](https://www.youtube.com/watch?v=heSkSd-_70
 
 In this tutorial, the Nucleo-F411re is used.
 
+![image](https://user-images.githubusercontent.com/5957713/56863721-44c36380-69ba-11e9-8607-e9f034743f2d.png)
+
 ## Installing the environment tools and NuttX RTOS
 
 Open a terminal
@@ -197,7 +199,9 @@ Select `Application Configuration` then `Examples` and `Hello World example`
 
 |       Tree root           | Sublevel 1                  | Sublevel 2                   |Enable |
 | ------------------------- |-----------------------------|----------------------------- |:-----:|
-| Application Configuration |  Examples                    | Hello World example          | yes   |
+| Application Configuration |  Examples                   | Hello World example          | yes   |
+
+![image](https://user-images.githubusercontent.com/5957713/56863585-80f5c480-69b8-11e9-9ff8-139ab3a06da6.png)
 
 Exit and save
 
