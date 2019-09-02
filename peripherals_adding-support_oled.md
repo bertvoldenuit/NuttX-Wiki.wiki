@@ -81,6 +81,7 @@ make menuconfig
   | Device Drivers            | LCD Driver Support          | Graphic LCD Driver Support   | LCD driver selection    |  UG-2864HSWEG01 OLED... | yes   |
   | Device Drivers            | LCD Driver Support          | Graphic LCD Driver Support   | LCD driver selection    |  SSD1306 Interface...   | I2C   |  
   | Application Configuration |  NSH Library                | NSH Library                  |                         |                         | yes   |
+  | Application Configuration |  NSH Library                | Have arch-specific init      |                         |                         | yes   |
   | Application Configuration |  Example                    | Framebuffer driver example   |                         |                         | yes   |
 
 Build the sources:
